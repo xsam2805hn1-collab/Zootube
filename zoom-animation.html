@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Có Thể Zoom Vô Hạn Được Không? — Mô Phỏng Tương Tác</title>
+  <style>
+    :root {
+      --bg: #05070e;
+      --panel: rgba(12, 17, 32, 0.78);
+      --border: rgba(120, 170, 255, 0.22);
+      --accent: #38bdf8;
+      --accent2: #a855f7;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      user-select: none;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+    .hud-top {
+      position: fixed;
+      top: 20px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      pointer-events: auto;
+    }
+    .scale-label {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .scale-value {
+      font-size: 28px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .scale-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    button {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--text);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    button:hover { background: rgba(56, 189, 248, 0.28); }
+    button.active {
+      background: var(--accent);
+      color: #030712;
+      border-color: var(--accent);
+    }
+    .hud-bottom {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(760px, calc(100vw - 32px));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .narration-box {
+      text-align: center;
+      padding: 16px 22px;
+    }
+    .stage-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .stage-text {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <div class="hud-top">
+    <div class="card">
+      <div class="scale-label">Thang kích thước hiện tại</div>
+      <div class="scale-value" id="scaleValue">10⁰ m</div>
+      <div class="scale-sub" id="scaleUnit">1 mét — Thế giới vĩ mô</div>
+    </div>
+
+    <div class="card controls">
+      <button id="btnAuto" class="active">▶ Tự động Zoom</button>
+      <button id="btnReset">↺ Đặt lại</button>
+    </div>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="card narration-box">
+      <div class="stage-title" id="stageTitle">1. Giọt nước trên đầu ngón tay</div>
+      <div class="stage-text" id="stageText">Khi zoom một bức ảnh, bạn chạm tới pixel. Nhưng nếu zoom vào chính thực tại, vũ trụ có "pixel" không?</div>
+    </div>
+
+    <div class="card slider-wrap">
+      <span class="hint">10⁰ m</span>
+      <input type="range" id="zoomSlider" min="0" max="35" step="0.02" value="0" />
+      <span class="hint">10⁻³⁵ m (Planck)</span>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("scene");
+    const ctx = canvas.getContext("2d");
+    const slider = document.getElementById("zoomSlider");
+    const btnAuto = document.getElementById("btnAuto");
+    const btnReset = document.getElementById("btnReset");
+    const scaleValueEl = document.getElementById("scaleValue");
+    const scaleUnitEl = document.getElementById("scaleUnit");
+    const stageTitleEl = document.getElementById("stageTitle");
+    const stageTextEl = document.getElementById("stageText");
+
+    let width, height, cx, cy;
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx = width / 2;
+      cy = height / 2;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const stages = [
+      {
+        min: 0, max: 4.5,
+        title: "1. Giọt nước & Thế giới vĩ mô",
+        unit: "Thế giới mắt thường nhìn thấy",
+        text: "Khi zoom ảnh điện thoại, mọi thứ vỡ thành pixel. Nhưng nếu zoom thẳng vào giọt nước ngoài đời thật thì sao?"
+      },
+      {
+        min: 4.5, max: 7.5,
+        title: "2. Bức tường ánh sáng (400 – 700 nm)",
+        unit: "Micromet → Nanomet",
+        text: "Ánh sáng khả kiến có bước sóng quá lớn (~500 nm). Cố dùng ánh sáng nhìn vật nhỏ hơn nó giống như đeo găng tay đấm bốc để sờ hạt cát."
+      },
+      {
+        min: 7.5, max: 11.5,
+        title: "3. Kính hiển vi điện tử & Nguyên tử",
+        unit: "Angstrom (10⁻¹⁰ m)",
+        text: "Bắn chùm electron siêu nhanh (bước sóng ngắn hơn hàng nghìn lần), ta thấy nguyên tử — nhưng 99,9999999% bên trong nó là khoảng không rỗng!"
+      },
+      {
+        min: 11.5, max: 18,
+        title: "4. Hạt nhân & Nghịch lý Bất định",
+        unit: "Femtomet (10⁻¹⁵ m)",
+        text: "Muốn nhìn vật càng nhỏ, ta phải bắn hạt năng lượng càng lớn — như dùng búa tạ đập vỡ đồng hồ để xem bánh răng bên trong."
+      },
+      {
+        min: 18, max: 31,
+        title: "5. Tiến tới Độ dài Planck",
+        unit: "Không-thời gian lượng tử",
+        text: "Càng xuống sâu, không gian mịn màng bắt đầu gợn sóng dữ dội thành một biển 'bọt lượng tử' hỗn loạn."
+      },
+      {
+        min: 31, max: 35.1,
+        title: "6. Tường lửa Vũ trụ: Hố đen Planck (10⁻³⁵ m)",
+        unit: "Giới hạn tối hậu của thực tại",
+        text: "Năng lượng tập trung lớn đến mức không-thời gian sụp đổ thành hố đen! Càng cố zoom sâu hơn, hố đen càng to ra và che mất câu trả lời."
+      }
+    ];
+
+    let depth = 0; // 0 to 35 (represents 10^-depth meters)
+    let autoPlay = true;
+    let time = 0;
+
+    btnAuto.addEventListener("click", () => {
+      autoPlay = !autoPlay;
+      btnAuto.classList.toggle("active", autoPlay);
+      btnAuto.textContent = autoPlay ? "▶ Tự động Zoom" : "⏸ Đang tạm dừng";
+    });
+
+    btnReset.addEventListener("click", () => {
+      depth = 0;
+      slider.value = 0;
+    });
+
+    slider.addEventListener("input", () => {
+      depth = parseFloat(slider.value);
+      autoPlay = false;
+      btnAuto.classList.remove("active");
+      btnAuto.textContent = "⏸ Đang tạm dừng";
+    });
+
+    window.addEventListener("wheel", (e) => {
+      autoPlay = false;
+      btnAuto.classList.remove("active");
+      btnAuto.textContent = "⏸ Đang tạm dừng";
+      depth = Math.max(0, Math.min(35, depth + e.deltaY * 0.015));
+      slider.value = depth.toFixed(2);
+    }, { passive: true });
+
+    function toSuperscript(num) {
+      const map = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+      return String(num).split("").map(c => map[c] || c).join("");
+    }
+
+    function alphaForRange(d, start, peakStart, peakEnd, end) {
+      if (d < start || d > end) return 0;
+      if (d < peakStart) return (d - start) / (peakStart - start);
+      if (d > peakEnd) return 1 - (d - peakEnd) / (end - peakEnd);
+      return 1;
+    }
+
+    function drawBackgroundStars() {
+      ctx.fillStyle = "#05070e";
+      ctx.fillRect(0, 0, width, height);
+      const count = 70;
+      for (let i = 0; i < count; i++) {
+        const angle = i * 2.39996;
+        const baseR = ((i * 37) % 100) / 100;
+        const speed = (depth * 0.35 + baseR) % 1;
+        const r = Math.pow(speed, 1.8) * Math.max(width, height) * 0.75;
+        const x = cx + Math.cos(angle) * r;
+        const y = cy + Math.sin(angle) * r;
+        const size = 0.8 + speed * 2.2;
+        ctx.fillStyle = `rgba(148, 197, 255, ${0.15 + speed * 0.5})`;
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawMacroDroplet(a, scale) {
+      if (a <= 0) return;
+      ctx.save();
+      ctx.globalAlpha = a;
+      const r = 130 * scale;
+      const grad = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.1, cx, cy, r);
+      grad.addColorStop(0, "rgba(186, 230, 253, 0.9)");
+      grad.addColorStop(0.45, "rgba(56, 189, 248, 0.45)");
+      grad.addColorStop(1, "rgba(14, 116, 144, 0.15)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(125, 211, 252, 0.65)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawLightWaves(a, scale) {
+      if (a <= 0) return;
+      ctx.save();
+      ctx.globalAlpha = a;
+      // Draw giant visible light waves passing over tiny nanoparticles
+      const colors = ["#ef4444", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7"];
+      colors.forEach((col, idx) => {
+        ctx.beginPath();
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 3;
+        const yOff = (idx - 2) * 34;
+        for (let x = 0; x <= width; x += 12) {
+          const y = cy + yOff + Math.sin(x * 0.015 - time * 3 + idx) * 42;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+
+      // Tiny nanoscale viruses untouched by large waves
+      for (let i = 0; i < 12; i++) {
+        const ang = i * 0.52 + time * 0.2;
+        const dist = (45 + (i % 3) * 38) * Math.min(scale, 2.5);
+        const x = cx + Math.cos(ang) * dist;
+        const y = cy + Math.sin(ang) * dist;
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(x, y, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawAtom(a, scale) {
+      if (a <= 0) return;
+      ctx.save();
+      ctx.globalAlpha = a;
+      const r = 110 * scale;
+
+      // Electron probability cloud
+      const cloud = ctx.createRadialGradient(cx, cy, r * 0.08, cx, cy, r);
+      cloud.addColorStop(0, "rgba(56, 189, 248, 0.05)");
+      cloud.addColorStop(0.55, "rgba(56, 189, 248, 0.22)");
+      cloud.addColorStop(1, "rgba(56, 189, 248, 0)");
+      ctx.fillStyle = cloud;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Orbitals
+      ctx.strokeStyle = "rgba(125, 211, 252, 0.4)";
+      ctx.lineWidth = 1.5;
+      for (let i = 0; i < 3; i++) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate((i * Math.PI) / 3 + time * 0.35);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r * 0.9, r * 0.32, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        const ex = Math.cos(time * 2.5 + i * 2) * r * 0.9;
+        const ey = Math.sin(time * 2.5 + i * 2) * r * 0.32;
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(ex, ey, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Tiny nucleus
+      ctx.fillStyle = "#f43f5e";
+      ctx.beginPath();
+      ctx.arc(cx, cy, Math.max(3, 8 * Math.min(scale, 3)), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawNucleusQuarks(a, scale) {
+      if (a <= 0) return;
+      ctx.save();
+      ctx.globalAlpha = a;
+      const r = 80 * scale;
+      const colors = ["#f43f5e", "#38bdf8", "#fbbf24", "#a855f7"];
+      for (let i = 0; i < 14; i++) {
+        const ang = i * 0.45 + time * (i % 2 === 0 ? 1.2 : -1.1);
+        const rad = ((i % 4) * 18 + 12) * Math.min(scale, 2.2);
+        const x = cx + Math.cos(ang) * rad;
+        const y = cy + Math.sin(ang) * rad;
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.beginPath();
+        ctx.arc(x, y, 9 * Math.min(scale, 1.8), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Gluon energy lines
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.35)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 0.7, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawQuantumFoam(a) {
+      if (a <= 0) return;
+      ctx.save();
+      ctx.globalAlpha = a;
+      const grid = 22;
+      ctx.strokeStyle = "rgba(168, 85, 247, 0.35)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= width; x += 48) {
+        ctx.beginPath();
+        for (let y = 0; y <= height; y += 24) {
+          const dx = Math.sin(y * 0.03 + time * 4 + x * 0.01) * grid;
+          if (y === 0) ctx.moveTo(x + dx, y);
+          else ctx.lineTo(x + dx, y);
+        }
+        ctx.stroke();
+      }
+      for (let y = 0; y <= height; y += 48) {
+        ctx.beginPath();
+        for (let x = 0; x <= width; x += 24) {
+          const dy = Math.cos(x * 0.03 + time * 4 + y * 0.01) * grid;
+          if (x === 0) ctx.moveTo(x, y + dy);
+          else ctx.lineTo(x, y + dy);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawPlanckBlackHole(a, depthVal) {
+      if (a <= 0) return;
+      ctx.save();
+      ctx.globalAlpha = a;
+      const growth = Math.max(0.2, (depthVal - 30) / 5);
+      const r = 55 + growth * 135;
+
+      // Accretion glow
+      const glow = ctx.createRadialGradient(cx, cy, r * 0.85, cx, cy, r * 1.9);
+      glow.addColorStop(0, "rgba(251, 191, 36, 0.95)");
+      glow.addColorStop(0.25, "rgba(249, 115, 22, 0.55)");
+      glow.addColorStop(0.6, "rgba(168, 85, 247, 0.2)");
+      glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 1.9, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Event horizon
+      ctx.fillStyle = "#000000";
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(253, 224, 71, 0.8)";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function updateHUD() {
+      const exp = Math.round(-depth);
+      scaleValueEl.textContent = exp === 0 ? "10⁰ m" : `10${toSuperscript(exp)} m`;
+
+      const currentStage = stages.find(s => depth >= s.min && depth <= s.max) || stages[stages.length - 1];
+      scaleUnitEl.textContent = currentStage.unit;
+      stageTitleEl.textContent = currentStage.title;
+      stageTextEl.textContent = currentStage.text;
+    }
+
+    function loop() {
+      time += 0.016;
+      if (autoPlay) {
+        depth += 0.032;
+        if (depth >= 35) {
+          depth = 35;
+          autoPlay = false;
+          btnAuto.classList.remove("active");
+          btnAuto.textContent = "↺ Đã tới giới hạn Planck";
+        }
+        slider.value = depth.toFixed(2);
+      }
+
+      drawBackgroundStars();
+
+      drawMacroDroplet(alphaForRange(depth, 0, 0.5, 3, 5), Math.pow(1.45, depth));
+      drawLightWaves(alphaForRange(depth, 3.5, 5, 6.8, 8.5), Math.pow(1.25, depth - 4));
+      drawAtom(alphaForRange(depth, 7, 8.5, 10.5, 13), Math.pow(1.35, depth - 8));
+      drawNucleusQuarks(alphaForRange(depth, 11.5, 13.5, 16.5, 19.5), Math.pow(1.25, depth - 12));
+      drawQuantumFoam(alphaForRange(depth, 18, 21, 30, 34));
+      drawPlanckBlackHole(alphaForRange(depth, 29.5, 31.5, 35, 35.5), depth);
+
+      updateHUD();
+      requestAnimationFrame(loop);
+    }
+
+    loop();
+  </script>
+</body>
+</html>

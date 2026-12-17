@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Large rendered video/audio binaries (GitHub 100 MB per-file limit)
+*.mp4
+*.mov
+*.mkv
+*.m4a
+*.wav
+
+# YouTube Audio Library raw MP3 cache (documented in music/README.md)
+music/*.mp3

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucidome — MrBeast-Style Viral A/B/C Thumbnail & Title Test Preview</title>
+  <style>
+    :root {
+      --yt-bg: #0f0f0f;
+      --yt-card: #181818;
+      --yt-text: #f1f1f1;
+      --yt-meta: #aaaaaa;
+      --accent: #3ea6ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--yt-bg);
+      color: var(--yt-text);
+      font-family: "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 32px 24px 72px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    h1 { font-size: 24px; margin-bottom: 6px; }
+    .sub { color: var(--yt-meta); font-size: 14px; margin-bottom: 28px; }
+    .section-title {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 28px 0 16px;
+      font-weight: 700;
+    }
+    .grid-desktop {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 24px;
+    }
+    .yt-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .timestamp {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(0, 0, 0, 0.84);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 6px;
+      border-radius: 4px;
+    }
+    .variant-tag {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      background: rgba(250, 204, 21, 0.95);
+      color: #000;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .meta-row {
+      display: flex;
+      gap: 12px;
+    }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .yt-title {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.38;
+      margin-bottom: 4px;
+    }
+    .yt-channel {
+      font-size: 13px;
+      color: var(--yt-meta);
+      line-height: 1.4;
+    }
+    .alt-title {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: var(--yt-card);
+      border-left: 3px solid #facc15;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      word-break: break-all;
+    }
+    .mobile-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 440px;
+      background: #141414;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid #282828;
+    }
+    .mobile-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .mobile-item .thumb-wrap {
+      width: 168px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .mobile-item .yt-title { font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Lucidome — Bộ 3 Thumbnail & Tiêu Đề Viral (Phong Cách MrBeast × Veritasium)</h1>
+  <p class="sub">Tối ưu 0.3 giây dừng cuộn (Scroll-Stop): Độ bão hòa cao, tương phản sáng–tối gắt, tối đa 2–3 chữ lớn, không bị đè mốc thời gian 18:24.</p>
+
+  <div class="section-title">1. Giao diện Trang chủ YouTube (Browse Features — Dark Mode)</div>
+  <div class="grid-desktop">
+    <!-- VARIANT A -->
+    <div class="yt-card">
+      <div class="thumb-wrap">
+        <img src="./thumbnails/mrbeast-A-1x-vs-100Mx-vs-blackhole-1280x720.jpg" alt="MrBeast Option A" />
+        <span class="variant-tag">TEST A — PROGRESSION</span>
+        <span class="timestamp">18:24</span>
+      </div>
+      <div class="meta-row">
+        <div class="avatar"><img src="./1-Avatar-Lucidome-A3.png" alt="Lucidome" /></div>
+        <div>
+          <div class="yt-title">What Happens If You Never Stop Zooming In?</div>
+          <div class="yt-channel">Lucidome · 248K views · 1 day ago</div>
+          <div class="alt-title"><strong>Title Biến thể:</strong> Zooming In Until Physics Literally Breaks</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VARIANT B -->
+    <div class="yt-card">
+      <div class="thumb-wrap">
+        <img src="./thumbnails/mrbeast-B-microscope-too-far-1280x720.jpg" alt="MrBeast Option B" />
+        <span class="variant-tag">TEST B — ACTION PARADOX</span>
+        <span class="timestamp">18:24</span>
+      </div>
+      <div class="meta-row">
+        <div class="avatar"><img src="./1-Avatar-Lucidome-A3.png" alt="Lucidome" /></div>
+        <div>
+          <div class="yt-title">Never Zoom Past 0.00000000000000000000000000000000001m</div>
+          <div class="yt-channel">Lucidome · 248K views · 1 day ago</div>
+          <div class="alt-title"><strong>Title Biến thể:</strong> Why Zooming Too Far Creates a Black Hole</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VARIANT C -->
+    <div class="yt-card">
+      <div class="thumb-wrap">
+        <img src="./thumbnails/mrbeast-C-eye-stop-zooming-1280x720.jpg" alt="MrBeast Option C" />
+        <span class="variant-tag">TEST C — EMOTION + PIXEL REVEAL</span>
+        <span class="timestamp">18:24</span>
+      </div>
+      <div class="meta-row">
+        <div class="avatar"><img src="./1-Avatar-Lucidome-A3.png" alt="Lucidome" /></div>
+        <div>
+          <div class="yt-title">The Terrifying Reason You Can’t Zoom In Forever</div>
+          <div class="yt-channel">Lucidome · 248K views · 1 day ago</div>
+          <div class="alt-title"><strong>Title Biến thể:</strong> We Found the Smallest Limit of Reality</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">2. Kiểm tra trên Điện thoại / Cột Đề xuất Nhỏ (168px Mobile Test)</div>
+  <div class="mobile-list">
+    <div class="mobile-item">
+      <div class="thumb-wrap">
+        <img src="./thumbnails/mrbeast-A-1x-vs-100Mx-vs-blackhole-1280x720.jpg" alt="A small" />
+        <span class="timestamp">18:24</span>
+      </div>
+      <div>
+        <div class="yt-title">What Happens If You Never Stop Zooming In?</div>
+        <div class="yt-channel">Lucidome · 248K views</div>
+      </div>
+    </div>
+
+    <div class="mobile-item">
+      <div class="thumb-wrap">
+        <img src="./thumbnails/mrbeast-B-microscope-too-far-1280x720.jpg" alt="B small" />
+        <span class="timestamp">18:24</span>
+      </div>
+      <div>
+        <div class="yt-title">Never Zoom Past 0.00000000000000000000000000000000001m</div>
+        <div class="yt-channel">Lucidome · 248K views</div>
+      </div>
+    </div>
+
+    <div class="mobile-item">
+      <div class="thumb-wrap">
+        <img src="./thumbnails/mrbeast-C-eye-stop-zooming-1280x720.jpg" alt="C small" />
+        <span class="timestamp">18:24</span>
+      </div>
+      <div>
+        <div class="yt-title">The Terrifying Reason You Can’t Zoom In Forever</div>
+        <div class="yt-channel">Lucidome · 248K views</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
