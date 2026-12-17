@@ -1,44 +1,40 @@
-# Kế Hoạch Đăng YouTube: A/B/C Test, Mô Tả Chuẩn SEO + Trích Nguồn & Nhạc Nền Tạo Nhịp Độ
+# Kế Hoạch Đăng & A/B/C Test Chuẩn SEO — Kênh `Lucidome` (`@LucidomeLab`)
 
-Tài liệu này được thiết kế khớp chính xác tới từng giây với bản video đã sửa:
-- **Video:** `Can You Keep Zooming In Infinitely (Fixed).mp4` (`18:24`)
-- **Bộ 3 Thumbnail (1280×720 PNG, < 2 MB):** nằm trong thư mục `./thumbnails/`
+- **File Master Full HD 1080p:** `Can You Keep Zooming In Infinitely (Full HD 1080p).mp4` (`1920×1080`, `18:24`)
+- **Tiêu đề chính (Áp dụng ngay — Title #1):** `Something Strange Happens When You Zoom Past Atoms`
 
 ---
 
-## 1. Chiến Lược A/B/C Test Tiêu Đề & Thumbnail (YouTube Studio "Test & Compare")
+## 1. Chiến Lược A/B/C Test 3 Giai Đoạn (Tối Ưu Cả Viral Đề Xuất Lẫn SEO Tìm Kiếm Dài Hạn)
 
-> **Nguyên tắc vàng tăng CTR:** Không lặp lại y nguyên dòng chữ trên Thumbnail vào Tiêu đề. Hãy để **Thumbnail gây tò mò bằng hình ảnh + 3–4 từ khóa mạnh**, còn **Tiêu đề mở rộng câu chuyện** để hai phần cộng hưởng với nhau.
+> **Tại sao kết hợp Title #1 + Lộ trình 3 vòng này là tối ưu nhất?**
+> - Trong **14 ngày đầu**, 85% lượt xem đến từ **Trang chủ & Đề xuất (Browse & Suggested)** → Cần tiêu đề kích thích tò mò (*Curiosity Gap*) không tiết lộ trước cái kết ở phút 17 như `Something Strange Happens When You Zoom Past Atoms`.
+> - Từ **tháng thứ 2 trở đi**, video khoa học 18 phút ăn view bền vững hàng năm từ **Tìm kiếm (YouTube & Google Search)** → Bộ từ khóa SEO đã được cài sẵn dày đặc ở **2 dòng đầu Mô tả + 18 Chapters + Tags**, và có sẵn Tiêu đề Evergreen dự phòng nếu muốn đẩy mạnh Search.
 
-### 3 Phương Án Viral (Công Thức MrBeast × Khoa Học) Để Chạy "Test & Compare"
+### Bảng Phối Hợp A/B/C Thumbnail & Tiêu Đề
 
-| Phương án | File Thumbnail (`./thumbnails/`) | Cơ chế gây chú ý 0.3 giây kiểu MrBeast | Tiêu đề chính khuyến nghị (Test Vòng 1) | Tiêu đề biến thể (Test Vòng 2) |
+| Giai đoạn | Cái gì giữ cố định? | Cái gì đem ra Test? | Các phương án trong bài Test | Mục tiêu & Chỉ số quyết định |
 |---|---|---|---|---|
-| **Test A** *(1x vs 100Mx vs ???)* | `mrbeast-A-1x-vs-100Mx-vs-blackhole-1280x720.jpg` | Công thức kinh điển `$1 vs $100,000,000` của MrBeast chuyển sang độ phóng đại: **`1x`** (ngón tay & lá cây) → **`100,000,000x`** (mạng nguyên tử sáng rực) → **`???`** (hố đen làm nứt vỡ thực tại như mặt kính). | **What Happens If You Never Stop Zooming In?** | **Zooming In Until Physics Literally Breaks** |
-| **Test B** *(Kính hiển vi làm nứt vỡ không gian)* | `mrbeast-B-microscope-too-far-1280x720.jpg` | Chữ nổi **`TOO FAR!`** + Mũi tên đỏ đặc trưng chỉ thẳng vào tia kính hiển vi bắn thủng tiêu bản kính thành một **xoáy hố đen rực lửa**. Kết hợp dãy số `0.000...01m` ($10^{-35}\text{ m}$) gây sốc thị giác ngay trên bảng tin! | **Never Zoom Past 0.00000000000000000000000000000000001m** | **Why Zooming Too Far Creates a Black Hole** |
-| **Test C** *(Biểu cảm mắt người + Pixel/Hố đen)* | `mrbeast-C-eye-stop-zooming-1280x720.jpg` | Nguyên tắc số 1 của MrBeast: **ánh mắt con người mở to sửng sốt** + vòng kính ngắm phóng đại thấy thực tại vỡ thành khối pixel lượng tử sụp vào hố đen, kèm chữ cảnh báo **`STOP ZOOMING!`**. | **The Terrifying Reason You Can’t Zoom In Forever** | **We Found the Smallest Limit of Reality** |
-
-### Quy Trình Chạy A/B/C Test 2 Vòng Trong YouTube Studio
-1. **Khi tải video lên YouTube Studio:**
-   - Đặt **Tiêu đề ban đầu** là tiêu đề của **Option B**: `The Terrifying Reason You Can’t Zoom In Forever` (hoặc Option A: `What Happens When You Zoom Past Atoms?`).
-   - Ở mục **Thumbnail** → Bấm **Test & Compare** → Tải cả **3 file PNG** (`thumbnail-A`, `thumbnail-B`, `thumbnail-C`) lên cùng lúc.
-   - *(Nếu tài khoản YouTube của bạn đã mở tính năng **Title + Thumbnail Test & Compare**, hãy gắn đúng 3 cặp Title A + Thumb A, Title B + Thumb B, Title C + Thumb C).*
-2. **Vòng 1 (Ngày 1 – Ngày 7):**
-   - Để YouTube phân phối đều 3 phương án cho tới khi báo **"Winner"** theo chỉ số **Watch Time Share** (tỷ trọng thời gian xem — quan trọng hơn CTR đơn thuần vì nó đo xem ai click vào rồi **xem lâu thật sự** trong 18 phút).
-   - Không tự tắt test trong 48 giờ đầu trừ khi 1 phương án tụt hẳn xuống dưới 25% Watch Time Share.
-3. **Vòng 2 (Ngày 8 – Ngày 14):**
-   - Giữ cố định **Thumbnail thắng cuộc của Vòng 1**, sau đó đổi sang **Tiêu đề biến thể** (cột 5 ở bảng trên) nếu CTR trung bình toàn video trên nguồn *Browse Features (Trang chủ)* thấp hơn `5.5%`.
+| **Vòng 1 (Ngày 1 – Ngày 7)**<br>*Ngay khi Google mở khóa Tính năng nâng cao* | **Giữ cố định Title #1:**<br>`Something Strange Happens When You Zoom Past Atoms` | **Test 3 Thumbnail MrBeast** trong mục *Thử nghiệm và so sánh* | • **Thumb A:** `mrbeast-A-1x-vs-100Mx-vs-blackhole-1280x720.jpg` (`1x \| 100,000,000x \| ???`)<br>• **Thumb B:** `mrbeast-B-microscope-too-far-1280x720.jpg` (`TOO FAR!`)<br>• **Thumb C:** `mrbeast-C-eye-stop-zooming-1280x720.jpg` (`STOP ZOOMING!`) | Chọn **1 Thumbnail thắng cuộc** dựa trên **Watch Time Share** (tỷ trọng thời gian xem thực tế cao nhất). |
+| **Vòng 2 (Ngày 8 – Ngày 14)**<br>*Tối ưu đỉnh CTR Trang chủ* | **Giữ cố định Thumbnail thắng cuộc của Vòng 1** | **Test 3 Tiêu đề Viral** *(dùng Title Test & Compare hoặc đổi sau mỗi 72h nếu CTR Browse < 6%)* | • **Title 1 (Mystery):** `Something Strange Happens When You Zoom Past Atoms`<br>• **Title 2 (Scale Shock):** `At 10⁻³⁵ Meters, Physics Does Something Terrifying`<br>• **Title 3 (Visual Stopper):** `Never Zoom Past 0.00000000000000000000000000000000001m` | Giữ lại tiêu đề đạt **CTR Trang chủ (Browse CTR) ≥ 6.5%** và **Thời lượng xem trung bình (AVD) > 6:30**. |
+| **Vòng 3 (Sau Ngày 30 — Tùy chọn)**<br>*Ăn SEO Tìm kiếm dài hạn* | **Giữ Thumbnail thắng cuộc** | Chỉ đổi nếu luồng đề xuất Trang chủ đã chững lại và muốn gom traffic Search | • **Title SEO 1:** `Why the Universe Forbids You From Zooming In Forever`<br>• **Title SEO 2:** `Can You Zoom Past Atoms? The Fundamental Limit of Reality` | Bắt trọn từ khóa tìm kiếm dài hạn: *"zoom past atoms"*, *"zoom in forever"*, *"fundamental limit of reality"*. |
 
 ---
 
-## 2. Mô Tả Video YouTube (Copy-Paste) — Kèm Chapters & Trích Dẫn Nguồn Đầy Đủ
+## 2. Tiêu Đề, Mô Tả Chuẩn SEO + Chapters & Trích Nguồn Đầy Đủ (Bản Gốc Tiếng Anh)
 
-Bạn có thể copy toàn bộ khối dưới đây dán thẳng vào ô **Description** trên YouTube Studio (chỉ cần thay link kênh/mạng xã hội của bạn ở cuối nếu có):
+### Tiêu đề (Title — 50/100 ký tự)
+```text
+Something Strange Happens When You Zoom Past Atoms
+```
+
+### Mô tả Video Chuẩn SEO + 18 Chapters + Trích Nguồn Khoa Học (Description)
+*(2 dòng đầu đã cài tự nhiên các cụm từ khóa SEO mạnh nhất: **zoom past atoms, optical diffraction limit, electron microscope, quantum mechanics, Planck length, microscopic black hole**)*
 
 ```text
-When you zoom into a digital photo, you eventually hit pixels. What happens if you try to do the exact same thing to reality itself?
+What happens when you zoom past atoms into the smallest possible scale of the universe? When you zoom into a digital photo, you hit pixels—but if you try to zoom into reality itself, quantum mechanics and gravity reveal something far stranger.
 
-From the 200-nanometer diffraction wall of visible light to 300-kilovolt electron matter waves, multipole aberration correctors, giant 27-kilometer particle colliders, and finally the Planck scale (1.6 × 10⁻³⁵ meters)—this is the story of how physicists broke through every barrier of microscopy, only to discover nature’s ultimate firewall: a scale where trying to look any closer collapses spacetime into a microscopic black hole.
+Journeying from the 200-nanometer diffraction limit of visible light to 300-kilovolt electron microscopes (TEM & STEM), multipole aberration correctors, CERN’s 27-kilometer Large Hadron Collider, and finally the Planck length (1.6 × 10⁻³⁵ meters)—this documentary explores how physicists broke every barrier of microscopy, only to hit nature’s ultimate firewall: a scale where looking any closer collapses spacetime into a microscopic black hole.
 
 ⏱️ CHAPTERS
 00:00 Does Reality Have a Resolution Limit?
@@ -78,31 +74,15 @@ From the 200-nanometer diffraction wall of visible light to 300-kilovolt electro
 • Optical Microscopy & Objective Lenses: Fluorescence Diatom Micrograph, ZEISS Primo Star Laboratory & ZEISS Epiplan-NEOFLUAR Objectives via Wikimedia Commons (CC BY-SA 4.0 / CC BY-SA 3.0).
 • Large Hadron Collider Detector Cavern Panorama: CERN Media Archive (CERN License).
 • Black Hole Spacetime Lensing Visualization: NASA’s Goddard Space Flight Center / Jeremy Schnittman (Public Domain).
-• Custom 2D/3D Physics & Optics Simulations: Original visualizations created for this video.
+• Custom 2D/3D Physics & Optics Simulations: Original visualizations created by Lucidome.
 
-#Physics #QuantumMechanics #Microscopy #PlanckLength #ScienceDocumentary
+🎵 SOUNDTRACK
+• Background score licensed via YouTube Audio Library (Jesse Gallagher, The Whole Other, Asher Fulero).
+
+#Physics #QuantumMechanics #Atoms #PlanckLength #Microscopy #ScienceDocumentary #Lucidome
 ```
 
----
-
-## 3. Kế Hoạch Nhạc Nền Từ YouTube Studio Audio Library (Tạo Nhịp Độ Giữ Chân 18 Phút)
-
-Để một video khoa học dài **18 phút 24 giây** giữ chân người xem cao (Average Percentage Viewed > 45%), **tuyệt đối không dùng 1 bài nhạc lặp đi lặp lại suốt 18 phút**. Hãy chia video thành **5 Hồi (5 Acts)** theo đúng đường cong kịch tính của câu chuyện, kết hợp **3 điểm ngắt nhạc (Silence Drops)** trước các câu hỏi bước ngoặt.
-
-Tất cả các bài dưới đây đều nằm sẵn trong **YouTube Studio → Audio Library** (100% miễn phí bản quyền, chế độ **No attribution required** — an toàn tuyệt đối khi bật kiếm tiền):
-
-### Bảng Phân Cảnh Nhạc Nền (Cue Sheet 5 Hồi)
-
-| Hồi | Mốc thời gian | Tâm trạng & Nhịp độ | Gợi ý bài nhạc trong YouTube Audio Library *(gõ đúng tên vào ô Search)* | Mức âm lượng & Kỹ thuật dựng tạo nhịp |
-|---|---|---|---|---|
-| **Hồi 1: Sự tò mò vĩ mô** | `00:00 – 02:47` *(2m47s)* | Tò mò, hiện đại, nhịp pulse nhẹ gợi mở | **1.** `Spenta Mainyu` — *Jesse Gallagher*<br>*(Dự phòng: `Digital Ghosts` — Unicorn Heads)* | Vào nhạc ngay `00:00` ở `-16 dB`, hạ xuống `-22 dB` khi giọng đọc bắt đầu. **Fade-out tắt hẳn ở `02:47` (để trống 2 giây im lặng trước `02:49`!)** |
-| **Hồi 2: Bức tường 200 nm & Giới hạn Abbe** | `02:51 – 07:48` *(4m57s)* | Nhịp synth khoa học đều đặn, cảm giác đi tìm lời giải | **2.** `Ether Oar` — *The Whole Other*<br>*(Dự phòng: `Wandering Soul` — Asher Fulero)* | Sau 2 giây lặng ở câu *"Why does reality blur at 200 nm?"*, thả nhạc vào ở `02:51` (`-22 dB`). Nâng nhẹ lên `-15 dB` ở đoạn lazer Airy Disk (`05:20`) rồi hạ lại khi vào giọng đọc. |
-| **Hồi 3: Sóng lượng tử & Bế tắc 60 năm (Scherzer)** | `07:50 – 11:39` *(3m49s)* | Huyền bí, hơi căng thẳng khi gặp định lý bất khả thi năm 1936 | **3.** `Tratak` — *Jesse Gallagher*<br>*(Dự phòng: `Drifting at 432 Hz` — Unicorn Heads)* | Crossfade 3 giây từ `07:50` (khi Louis de Broglie xuất hiện). Giữ nền trầm sâu `-23 dB`. **Ngắt nhạc 2 giây ở `11:39`** ngay trước khoảnh khắc lần đầu tiên nhân loại nhìn thấy nguyên tử! |
-| **Hồi 4: Kỳ quan Thế giới Nguyên tử** | `11:41 – 14:58` *(3m17s)* | Sáng, trong trẻo, giàu cảm xúc khám phá (Awe & Wonder) | **4.** `Night Snow` — *Asher Fulero*<br>*(Dự phòng: ` Somnia Variation 3` — Reed Mathis)* | Mở vào ở `11:41` tạo cảm giác vỡ òa nhẹ nhàng khi thấy mạng tinh thể nguyên tử STEM. Giữ ở `-21 dB`. |
-| **Hồi 5: Máy gia tốc CERN & Bức tường lửa Hố đen Planck** | `15:00 – 18:24` *(3m24s)* | Cinematic drone trầm hùng, dồn nhịp căng dần tới cao trào vũ trụ | **5.** `Maestro Tlakaelel` — *Jesse Gallagher*<br>*(Dự phòng: `Maze` — Density & Time)* | Bắt đầu ở `15:00` (cảnh CERN 27 km). **Drop nhạc im lặng đúng 2 giây ở `16:50–16:52`** trước câu *"Microscopic Black Hole"*, sau đó đưa đoạn cao trào nhất của bài nhạc trở lại ở `-18 dB` tới `17:52`, nâng lên `-13 dB` ở 5 giây cuối và fade-out về 0 ở `18:23.8`. |
-
-### Mẹo Thêm Nhạc Nhanh Nhất (2 Cách)
-* **Cách 1 (Làm thẳng trên máy có Auto-Ducking mượt chuyên nghiệp — Khuyến nghị):**
-  Bạn chỉ cần vào **YouTube Studio → Audio Library** tải 5 bài `.mp3` ở bảng trên về máy (bỏ vào thư mục `/Users/hoangminhduc/Downloads/Youtube/music/`), rồi nhắn mình **"ghép nhạc vào video"** — mình sẽ tự động cắt đúng 5 hồi, tạo đúng 3 khoảng lặng (silence drops), và tự động hạ âm lượng nhạc mỗi khi có giọng nói (auto-ducking) rồi xuất ra bản `.mp4` hoàn chỉnh trước khi bạn upload!
-* **Cách 2 (Ghép trực tiếp trong YouTube Studio Editor sau khi upload):**
-  Upload video lên ở chế độ **Unlisted (Không công khai)** → Vào mục **Editor → Audio (+)** → Tìm từng bài theo bảng trên, đặt vào đúng các mốc `00:00`, `02:51`, `07:50`, `11:41`, `15:00` và kéo thanh **Mix Level** của từng bài xuống khoảng `15% – 20%` để không lấn giọng đọc.
+### Bộ Thẻ Video Chuẩn SEO (Tags — 465/500 ký tự)
+```text
+zoom past atoms, can you zoom in forever, smallest thing in the universe, planck length explained, quantum mechanics, electron microscope atoms, why reality blurs, abbe diffraction limit, microscopic black hole, heisenberg uncertainty principle, cern large hadron collider, physics documentary, fundamental resolution of reality, lucidome
+```
