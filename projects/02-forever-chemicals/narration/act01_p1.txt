@@ -1,0 +1,9 @@
+In the autumn of nineteen ninety-seven, a young analytical chemist at Three M named Kris Hansen was handed what sounded like a routine laboratory assignment. Using a newly installed liquid chromatography mass spectrometer at the company's environmental lab in Saint Paul, Minnesota, she was asked to measure trace levels of a synthetic eight-carbon fluorochemical inside human blood.
+
+To calibrate an instrument that sensitive, every chemist begins with the same foundational step. You need a blank control sample. Human blood serum containing zero trace of the chemical you are hunting, so you know exactly what clean looks like on the screen.
+
+Hansen ordered pooled human blood serum from a commercial biological supply house, injected a drop into the machine, and watched the readout. Right where the screen should have stayed flat, a sharp peak rose out of the baseline. Molecular weight four hundred ninety-nine. Perfluorooctanesulfonate, known inside Three M as P-F-O-S, the active backbone of Scotchgard fabric protector and military firefighting foam.
+
+Assuming her laboratory glassware had been contaminated by air inside the Three M building, Hansen threw out the vials, scrubbed every pipette with pure solvents, and ran distilled water blanks. The water blanks came back completely clean. Only the human blood lit up.
+
+Puzzled, she ordered fresh blood donations from Red Cross blood banks across six different American states. Big industrial cities. Quiet farming towns. Coastal communities. Mountain valleys. Every single vial produced the exact same synthetic spike.

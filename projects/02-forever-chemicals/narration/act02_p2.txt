@@ -1,0 +1,9 @@
+Packed along the inner steel walls of the cylinder was a chalk-white, waxy powder. Under intense pressure and cold, the iron lining of the tank had acted as an accidental catalyst, snapping open the double bonds of the gas molecules so they linked end-to-end into giant chains of hundreds of thousands of repeating carbon-fluorine units: polytetrafluoroethylene, or P-T-F-E.
+
+Plunkett began testing the strange white solid against every brutal reagent in DuPont's laboratory. Concentrated sulfuric acid did nothing to it. Fuming nitric acid rolled right off. Boiling sodium hydroxide left it untouched. Soldering irons could not melt it. And when rubbed between two fingers, its coefficient of static friction was lower than wet ice sliding across wet ice. Practically nothing on Earth could stick to it, and nothing on Earth could destroy it.
+
+Still, DuPont executives initially shelved the discovery. Synthesizing fluorine polymers in nineteen thirty-nine was wildly expensive and dangerously explosive, with no obvious consumer market worth the cost.
+
+Then, three years later, World War Two collided with nuclear physics.
+
+In nineteen forty-two, engineers leading the classified Manhattan Project faced a crisis that threatened to halt the American atomic bomb program before it even began. Natural uranium ore contains less than one percent fissile Uranium-two-thirty-five; the other ninety-nine point three percent is heavier Uranium-two-thirty-eight. Because both isotopes behave identically in chemical reactions, the only scalable way to separate them was by exploiting their tiny difference in mass as a gas.

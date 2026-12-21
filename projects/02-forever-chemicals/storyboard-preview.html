@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucidome · Project 02 (60-Min PFAS Documentary — Bienac Style)</title>
+  <style>
+    :root {
+      --bg: #12100e;
+      --card: #1c1814;
+      --border: rgba(229, 201, 123, 0.22);
+      --ivory: #f2efe9;
+      --muted: #b8b2a6;
+      --slate: #7c93a8;
+      --gold: #e5c97b;
+      --crimson: #d9534f;
+      --green: #4ade80;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 15%, #231d17 0%, #12100e 65%, #0a0908 100%);
+      color: var(--ivory);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+      line-height: 1.6;
+      padding: 36px 24px 80px;
+    }
+    .container { max-width: 1260px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 34px; font-weight: 600; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 17px; max-width: 900px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 28px 0 36px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .kpi .num { font-size: 28px; font-weight: 700; color: var(--gold); }
+    .kpi .num.danger { color: var(--crimson); }
+    .kpi .num.safe { color: var(--green); }
+    .kpi .lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    h2 {
+      font-size: 22px;
+      color: var(--gold);
+      margin: 36px 0 16px;
+      border-left: 3px solid var(--gold);
+      padding-left: 12px;
+    }
+    .preview-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 32px;
+    }
+    video.hero-video {
+      width: 100%;
+      border-radius: 6px;
+      background: #000;
+      aspect-ratio: 16 / 9;
+    }
+    .acts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 18px;
+    }
+    .act-card {
+      background: var(--card);
+      border: 1px solid rgba(242, 239, 233, 0.1);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .act-time { font-family: ui-monospace, monospace; font-size: 12px; color: var(--gold); }
+    .act-title { font-size: 18px; font-weight: 600; margin: 6px 0; }
+    .act-desc { font-size: 14px; color: var(--muted); }
+    .broll-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .broll-card {
+      background: var(--card);
+      border: 1px solid rgba(242, 239, 233, 0.1);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .broll-card video {
+      width: 100%;
+      border-radius: 4px;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .broll-card p { font-size: 12px; color: var(--muted); margin-top: 8px; font-family: ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Lucidome (@LucidomeLab) · Project 02 · 60-Min Documentary Hub</span>
+      <h1>The Forever Chemical Cover-Up (Teflon, DuPont, 3M &amp; PFAS)</h1>
+      <p class="subtitle">
+        Deep-Research Production Board &amp; Bienac-Style Visual Compositing Preview (1920×1080 Full HD, 3-plane archival cutouts, composite river maps, declassified memo highlights, and 2–4s layered visual beats).
+      </p>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="num danger">98% – 99%</div>
+        <div class="lbl">Nhân loại mang PFAS trong máu (phải tìm huyết thanh Chiến tranh Triều Tiên 1950 mới có mẫu 0.0 ppb)</div>
+      </div>
+      <div class="kpi">
+        <div class="num">544 kJ/mol</div>
+        <div class="lbl">Năng lượng liên kết đơn C–F mạnh nhất hóa hữu cơ + bẫy tái hấp thu thận OAT4 (bán thải 3.8–5.4 năm ở người)</div>
+      </div>
+      <div class="kpi">
+        <div class="num danger">$17.5 Trillion/yr</div>
+        <div class="lbl">Chi phí y tế &amp; xử lý nước toàn cầu mỗi năm so với chỉ $4 Billion/yr lợi nhuận của 12 tập đoàn PFAS (ChemSec)</div>
+      </div>
+      <div class="kpi">
+        <div class="num safe">4.0 ppt</div>
+        <div class="lbl">Chuẩn nước uống bắt buộc của EPA (04/2024) — khắt khe hơn 250 lần ngưỡng mật 1 ppb năm 1984 của DuPont</div>
+      </div>
+    </div>
+
+    <h2>1. Bộ 3 Thumbnail A/B Test (`1280×720` Chuẩn YouTube Studio Test &amp; Compare)</h2>
+    <div class="broll-grid" style="margin-bottom:28px;">
+      <div class="broll-card"><img src="../../thumbnails/pfas-A-1950-vs-today-blood-1280x720.jpg" style="width:100%;border-radius:4px;" /><p>Variant A: IN YOUR BLOOD (1950 0% vs TODAY 99%)</p></div>
+      <div class="broll-card"><img src="../../thumbnails/pfas-B-teflon-pan-forever-poison-1280x720.jpg" style="width:100%;border-radius:4px;" /><p>Variant B: FOREVER POISON (Teflon Lattice Droplet)</p></div>
+      <div class="broll-card"><img src="../../thumbnails/pfas-C-secret-1981-file-1280x720.jpg" style="width:100%;border-radius:4px;" /><p>Variant C: 40-YEAR COVERUP (1981 Confidential File)</p></div>
+    </div>
+
+    <h2>2. Bản Phim Tài Liệu Hoàn Chỉnh Full HD 1080p (`59:02` · Lồng Tiếng Anh + Nhạc Nền 10 Hồi Auto-Ducking)</h2>
+    <div class="preview-box">
+      <video class="hero-video" controls preload="metadata" src="../../They%20Poisoned%2099%25%20of%20Human%20Blood%20-%20Forever%20Chemicals%20(Full%20HD%201080p).mp4"></video>
+      <p style="font-size:13px; color:var(--muted); margin-top:10px;">
+        Master File (`4.4 GB`, `1920×1080`, `30fps`, `59:02`): <code>They Poisoned 99% of Human Blood - Forever Chemicals (Full HD 1080p).mp4</code>
+      </p>
+    </div>
+
+    <h2>2. Cấu Trúc 10 Hồi Kịch Bản Phim Tài Liệu 60 Phút (~9,000 Từ)</h2>
+    <div class="acts-grid">
+      <div class="act-card"><div class="act-time">ACT I · 00:00 – 05:30 (5m30s)</div><div class="act-title">Mẫu Máu Đối Chứng Biến Mất</div><div class="act-desc">Kris Hansen (3M, 1997) xét nghiệm ngân hàng máu Mỹ, đại bàng, gấu Bắc Cực và kho huyết thanh tân binh Chiến tranh Triều Tiên 1950 (0.0 ppb). Giải phẫu liên kết C–F.</div></div>
+      <div class="act-card"><div class="act-time">ACT II · 05:30 – 12:00 (6m30s)</div><div class="act-title">Sinh Ra Từ Hầm Hạt Nhân</div><div class="act-desc">Roy Plunkett cưa bình khí TFE ngày 06/04/1938. Mật danh "Joe's Stuff" chống ăn mòn khí UF₆ tại nhà máy K-25 Oak Ridge (Dự án Manhattan).</div></div>
+      <div class="act-card"><div class="act-time">ACT III · 12:00 – 18:30 (6m30s)</div><div class="act-title">Phép Màu Nhà Bếp &amp; Bọt Chữa Cháy</div><div class="act-desc">Chảo chống dính Tefal (1954), Scotchgard, cơn sốt khói polymer (&gt;260°C), cảnh báo gan to năm 1961 của Dorothy Hood và thảm họa tàu sân bay USS Forrestal 1967 (bọt AFFF).</div></div>
+      <div class="act-card"><div class="act-time">ACT IV · 18:30 – 26:30 (8m00s)</div><div class="act-title">Hồ Sơ Mật Parkersburg</div><div class="act-desc">Cuộc gọi Taves 1975, 2/7 trẻ sơ sinh dị tật mắt/mũi trên dây chuyền Teflon năm 1981 (Bucky Bailey), chiến dịch lấy trộm mẫu nước máy Lubeck/Little Hocking và cuộc họp Wilmington 22/05/1984.</div></div>
+      <div class="act-card"><div class="act-time">ACT V · 26:30 – 33:30 (7m00s)</div><div class="act-title">Đàn Bò Bên Suối Dry Run</div><div class="act-desc">66 mẫu đất bãi rác Dry Run, bọt hóa chất trắng xóa, 153 con bò chết răng đen kịt và cuốn băng VHS tự mổ khám nghiệm của nông dân Wilbur Tennant.</div></div>
+      <div class="act-card"><div class="act-time">ACT VI · 33:30 – 40:30 (7m00s)</div><div class="act-title">Luật Sư Nội Bộ Kéo Một Sợi Chỉ</div><div class="act-desc">Rob Bilott phát hiện ký hiệu "C-8", trát tòa buộc DuPont giao nộp 110,000 trang tài liệu mật và bức thư 972 trang gửi EPA/DOJ ngày 06/03/2001.</div></div>
+      <div class="act-card"><div class="act-time">ACT VII · 40:30 – 47:30 (7m00s)</div><div class="act-title">69,030 Ống Máu Lịch Sử</div><div class="act-desc">Nước cờ C8 Health Project (69,030 cư dân xét nghiệm máu), xác nhận 6 căn bệnh (ung thư thận, tinh hoàn...), chiến thuật câu giờ 884 năm và án phạt $670.7M.</div></div>
+      <div class="act-card"><div class="act-time">ACT VIII · 47:30 – 52:30 (5m00s)</div><div class="act-title">Quái Vật Hydra 15,000 Phân Tử</div><div class="act-desc">Cơ chế giả dạng axit béo đánh lừa protein OAT4 ở thận người. "Thay thế đáng tiếc": GenX đầu độc sông Cape Fear 37 năm và bùn thải phân bón nông nghiệp.</div></div>
+      <div class="act-card"><div class="act-time">ACT IX · 52:30 – 56:30 (4m00s)</div><div class="act-title">Khi Nước Mưa Vượt Ranh Giới Hành Tinh</div><div class="act-desc">Nghiên cứu nước mưa Nam Cực &amp; Tây Tạng 2022, án phạt nước sạch $10.3B–$12.5B của 3M, lệnh cấm 10,000 chất của EU và chuẩn 4.0 ppt của EPA.</div></div>
+      <div class="act-card"><div class="act-time">ACT X · 56:30 – 60:00 (3m30s)</div><div class="act-title">Phá Vỡ "Vĩnh Cửu"</div><div class="act-desc">Thử nghiệm lâm sàng hiến huyết tương của lính cứu hỏa Úc (-30% PFAS), lọc RO/than hoạt tính, và phản ứng "chặt đầu phân tử" bằng DMSO + NaOH ở 80–120°C.</div></div>
+    </div>
+
+    <h2>3. Thư Viện Video B-Roll Minh Họa Đã Tải Về (`assets/videos/`)</h2>
+    <div class="broll-grid">
+      <div class="broll-card"><video controls preload="metadata" src="assets/videos/vid01_1950s_chemical_industry_dupont.mp4"></video><p>vid01_1950s_chemical_industry_dupont.mp4</p></div>
+      <div class="broll-card"><video controls preload="metadata" src="assets/videos/vid02_atomic_manhattan_project_oak_ridge.mp4"></video><p>vid02_atomic_manhattan_project_oak_ridge.mp4</p></div>
+      <div class="broll-card"><video controls preload="metadata" src="assets/videos/vid03_1950s_kitchen_housewife_appliances.mp4"></video><p>vid03_1950s_kitchen_housewife_appliances.mp4</p></div>
+      <div class="broll-card"><video controls preload="metadata" src="assets/videos/vid04_military_firefighting_foam_navy.mp4"></video><p>vid04_military_firefighting_foam_navy.mp4</p></div>
+      <div class="broll-card"><video controls preload="metadata" src="assets/videos/vid05_industrial_river_pollution_epa.mp4"></video><p>vid05_industrial_river_pollution_epa.mp4</p></div>
+      <div class="broll-card"><video controls preload="metadata" src="assets/videos/vid06_cattle_ranch_agriculture.mp4"></video><p>vid06_cattle_ranch_agriculture.mp4</p></div>
+      <div class="broll-card"><video controls preload="metadata" src="assets/videos/vid07_medical_blood_laboratory_research.mp4"></video><p>vid07_medical_blood_laboratory_research.mp4</p></div>
+      <div class="broll-card"><video controls preload="metadata" src="assets/videos/vid08_clean_drinking_water_treatment.mp4"></video><p>vid08_clean_drinking_water_treatment.mp4</p></div>
+    </div>
+  </div>
+</body>
+</html>
