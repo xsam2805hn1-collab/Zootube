@@ -1,0 +1,27 @@
+Câu chuyện về những hóa chất vĩnh cửu không bắt đầu từ một âm mưu đen tối, mà bắt đầu từ một nhà hóa học trẻ hai mươi bảy tuổi, một thùng đá khô và một bình thép bị cưa đôi vào sáng ngày mùng sáu tháng tư năm 1938.
+
+Tại phòng thí nghiệm Jackson của tập đoàn DuPont ở bang New Jersey, tiến sĩ trẻ Roy Plunkett cùng kỹ thuật viên Jack Rebok đang tìm cách chế tạo một loại khí làm lạnh mới không độc hại cho tủ lạnh gia đình. Plunkett đã tổng hợp khoảng bốn mươi lăm kilôgam một loại khí hiếm mang tên tetrafluoroethylene — gồm hai nguyên tử carbon nối đôi, kẹp giữa bốn nguyên tử fluorine — rồi bảo quản các bình thép nén áp suất cao trong đá khô ở âm bảy mươi tám độ C qua đêm.
+
+Sáng thứ Tư hôm đó, Rebok đặt một bình khí lên bàn cân cơ học, nối ống dẫn vào buồng phản ứng rồi vặn mở van đồng. Không có gì thoát ra. Không một tiếng xì nhỏ nhất. Rebok gõ nhẹ vào đồng hồ đo áp suất: kim chỉ vạch không, báo hiệu bình trống rỗng.
+
+Thế nhưng khi Plunkett nhìn xuống mặt cân quả tạ bên dưới, bình thép vẫn nặng nguyên vẹn như tối hôm trước lúc còn đầy ắp khí nén. Bằng cách nào đó, toàn bộ lượng khí đã biến mất mà không hề thoát ra khỏi bình.
+
+Tháo hẳn cụm van đầu bình ra, Plunkett luồn một sợi dây thép cứng xuống cổ bình và chạm phải một khối đặc quánh bên trong. Bất chấp quy tắc an toàn đối với bình chịu áp lực, anh và Rebok khiêng thẳng chiếc bình thép sang xưởng cơ khí, kẹp chặt lên bàn ê-tô rồi dùng cưa sắt cưa đứt đôi vỏ thép.
+
+Bám chặt quanh thành thép bên trong là một lớp bột màu trắng phấn, mịn như sáp nến. Dưới áp suất cực lớn và nhiệt độ lạnh sâu, chính lớp sắt ở vỏ bình đã vô tình đóng vai trò chất xúc tác, bẻ mở liên kết đôi của các phân tử khí khiến chúng tự nối đuôi nhau thành những chuỗi khổng lồ dài hàng trăm nghìn mắt xích carbon-fluorine lặp lại: polytetrafluoroethylene, viết tắt là P-T-F-E.
+
+Plunkett lập tức đem thứ bột trắng kỳ lạ ấy thử thách với mọi hóa chất tàn bạo nhất trong phòng thí nghiệm DuPont. Axit sunfuric đặc nóng không làm nó sứt mẻ. Axit nitric bốc khói trôi tuột khỏi bề mặt. Dung dịch xút sôi sùng sục không để lại dấu vết. Mỏ hàn điện không làm nó chảy nhão. Và khi xoa giữa hai đầu ngón tay, hệ số ma sát tĩnh của nó còn trơn hơn cả băng ướt trượt trên băng ướt. Hầu như không một vật chất nào trên đời có thể dính vào nó, và cũng không thứ gì phá hủy nổi nó.
+
+Dẫu vậy, ban lãnh đạo DuPont ban đầu chỉ cất phát minh này vào ngăn kéo. Chi phí tổng hợp polymer chứa fluorine năm 1939 đắt đỏ khủng khiếp và cực kỳ dễ nổ, chưa có bất kỳ thị trường dân dụng nào gánh nổi giá thành ấy.
+
+Cho đến ba năm sau, Thế chiến thứ hai va chạm trực diện với vật lý hạt nhân.
+
+Năm 1942, các kỹ sư đứng đầu Dự án tuyệt mật Manhattan đối mặt với một bài toán sinh tử có nguy cơ làm tê liệt chương trình bom nguyên tử của nước Mỹ. Quặng uranium tự nhiên chỉ chứa chưa đầy không phẩy bảy phần trăm đồng vị phân hạch Uranium-235; hơn chín mươi chín phần trăm còn lại là Uranium-238 nặng hơn đôi chút. Vì hai đồng vị này phản ứng hóa học giống hệt nhau, cách duy nhất để tách chúng ở quy mô công nghiệp là biến uranium thành chất khí rồi ép qua hàng nghìn màng lọc siêu nhỏ.
+
+Để biến kim loại uranium rắn thành chất khí ở nhiệt độ vừa phải, các nhà hóa học của Dự án Manhattan cho nó phản ứng với khí fluorine nguyên chất tạo thành khí uranium hexafluoride. Nhưng đây lại là một cơn ác mộng kỹ thuật. Uranium hexafluoride là một trong những chất ăn mòn hung hãn nhất mà khoa học từng biết tới. Ngay khoảnh khắc chạm vào gioăng cao su, phớt da, van kim loại hay dầu mỡ bôi trơn gốc dầu mỏ bên trong máy bơm chân không tốc độ cao, nó lập tức ăn thủng mối nối hoặc kích nổ dữ dội.
+
+Tại thung lũng Oak Ridge, bang Tennessee, Công binh Hoa Kỳ đang gấp rút dựng lên nhà máy khuếch tán khí K-25 — một pháo đài hình chữ U khổng lồ dài gần một cây số, rộng bốn mươi bốn mẫu Anh dưới một mái nhà duy nhất, chằng chịt hàng nghìn dặm đường ống chân không. Không có vật liệu làm kín chống ăn mòn, toàn bộ tổ hợp K-25 không bao giờ giữ nổi áp suất.
+
+Tin tức đến tai Tướng Leslie Groves rằng DuPont đang nắm giữ một loại polymer bí mật mà ngay cả fluorine nguyên chất cũng không thể tấn công, bởi mọi nguyên tử carbon của nó đã bão hòa fluorine từ trước. Quân đội Mỹ lập tức trưng dụng toàn bộ sản lượng của DuPont dưới mật danh tuyệt mật: Đồ của Joe. Được bọc lên hàng vạn gioăng đệm và van bơm tại Oak Ridge, P-T-F-E đã kìm giữ dòng khí uranium hexafluoride suốt ngày đêm, mở đường làm giàu uranium cho quả bom nguyên tử đầu tiên.
+
+Năm 1945, DuPont đăng ký thương hiệu dân sự cho vật liệu này dưới cái tên Teflon. Cùng thời điểm ấy tại bang Minnesota, tập đoàn 3M vừa mua lại bản quyền công nghệ fluor hóa điện hóa của giáo sư Joseph Simons — cho phép 3M sản xuất hàng loạt những người anh em tám carbon tan được trong nước của Teflon, chuẩn bị bước vào mọi căn bếp và mọi dòng sông trên đất Mỹ.
